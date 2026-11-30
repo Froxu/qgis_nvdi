@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="390" viewBox="0 0 980 390">
+<rect width="100%" height="100%" fill="#f8faf8"/>
+<text x="40" y="55" fill="#203229" font-family="Arial,sans-serif" font-size="28" font-weight="700">Klasy NDVI na scenie Opola</text>
+<text x="40" y="82" fill="#54665b" font-family="Arial,sans-serif" font-size="15">Udział wśród 2 115 847 ważnych pikseli • piksel 10 × 10 m</text>
+<text x="40" y="152" fill="#203229" font-family="Arial,sans-serif" font-size="17">NDVI &lt; 0</text>
+<rect x="190" y="130" width="620" height="31" rx="5" fill="#e7ece7"/>
+<rect x="190" y="130" width="5.2" height="31" rx="5" fill="#4c84ac"/>
+<text x="827" y="152" fill="#203229" font-family="Arial,sans-serif" font-size="17" font-weight="700">0.8%</text>
+<text x="40" y="206" fill="#203229" font-family="Arial,sans-serif" font-size="17">0 – 0,2</text>
+<rect x="190" y="184" width="620" height="31" rx="5" fill="#e7ece7"/>
+<rect x="190" y="184" width="72.6" height="31" rx="5" fill="#cfc39e"/>
+<text x="827" y="206" fill="#203229" font-family="Arial,sans-serif" font-size="17" font-weight="700">11.7%</text>
+<text x="40" y="260" fill="#203229" font-family="Arial,sans-serif" font-size="17">0,2 – 0,5</text>
+<rect x="190" y="238" width="620" height="31" rx="5" fill="#e7ece7"/>
+<rect x="190" y="238" width="159.6" height="31" rx="5" fill="#e6d86b"/>
+<text x="827" y="260" fill="#203229" font-family="Arial,sans-serif" font-size="17" font-weight="700">25.7%</text>
+<text x="40" y="314" fill="#203229" font-family="Arial,sans-serif" font-size="17">≥ 0,5</text>
+<rect x="190" y="292" width="620" height="31" rx="5" fill="#e7ece7"/>
+<rect x="190" y="292" width="382.5" height="31" rx="5" fill="#428b58"/>
+<text x="827" y="314" fill="#203229" font-family="Arial,sans-serif" font-size="17" font-weight="700">61.7%</text>
+<text x="40" y="366" fill="#6a786d" font-family="Arial,sans-serif" font-size="13">Źródło: dostarczony ndvi.tif. Scena obejmuje także obszar poza granicami Opola.</text>
+</svg>

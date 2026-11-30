@@ -47,3 +47,7 @@ Symbolizacja (Singleband pseudocolor):
 - `ndvi.png` - kolorowa mapa NDVI
 - `projekt.qgz` - projekt QGIS
 - `screenshots/` - zrzuty ekranu z kolejnych kroków
+
+## Dodatkowa analiza — Opole
+
+Na branchu `feature/opole-geopandas-rasterio` znajduje się [analiza Opola w GeoPandas i Rasterio](opole/PROJECT.md): trzy notatniki, dostarczone pliki wynikowe, mapa NDVI, wykresy oraz raport z obliczonymi statystykami. Ta część dotyczy innej sceny i innego miasta niż opisany wyżej projekt QGIS dla Wrocławia.

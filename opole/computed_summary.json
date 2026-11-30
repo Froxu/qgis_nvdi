@@ -1,0 +1,163 @@
+{
+  "scene": {
+    "shape": [
+      1736,
+      1348
+    ],
+    "crs": "EPSG:2180",
+    "pixel_m": 10,
+    "valid_pixels": 2115847,
+    "invalid_pixels": 224281,
+    "mean": 0.5528178215026855,
+    "min": -0.6358293890953064,
+    "max": 0.93145352602005,
+    "class_counts": [
+      17876,
+      247865,
+      544724,
+      1305382
+    ],
+    "class_area_ha": [
+      178.76,
+      2478.65,
+      5447.24,
+      13053.82
+    ]
+  },
+  "synthetic": {
+    "shape": [
+      400,
+      500
+    ],
+    "crs": "EPSG:32633",
+    "valid_pixels": 194000
+  },
+  "pm25": {
+    "districts": 29,
+    "sensors": 130,
+    "districts_without_sensors": 3,
+    "top_air": [
+      {
+        "district": "Stare Miasto",
+        "pm25_mean": 29.6,
+        "sensor_count": 3.0,
+        "area_km2": 1.74,
+        "ndvi_mean": 0.36179660806614333,
+        "ndvi_pixels": 17380,
+        "coverage_approx": 0.9996236037328651
+      },
+      {
+        "district": "Śródmieście",
+        "pm25_mean": 26.8,
+        "sensor_count": 7.0,
+        "area_km2": 2.81,
+        "ndvi_mean": 0.36974195245554264,
+        "ndvi_pixels": 28069,
+        "coverage_approx": 1.0
+      },
+      {
+        "district": "Zaodrze",
+        "pm25_mean": 22.5,
+        "sensor_count": 6.0,
+        "area_km2": 2.94,
+        "ndvi_mean": 0.5484414970327145,
+        "ndvi_pixels": 11658,
+        "coverage_approx": 0.3959020561096849
+      }
+    ]
+  },
+  "top_green": [
+    {
+      "district": "Grudzice",
+      "pm25_mean": 15.0,
+      "sensor_count": 2.0,
+      "area_km2": 12.34,
+      "ndvi_mean": 0.717100181658424,
+      "ndvi_pixels": 123415,
+      "coverage_approx": 0.9998335642121815
+    },
+    {
+      "district": "Nadodrze",
+      "pm25_mean": 22.4,
+      "sensor_count": 9.0,
+      "area_km2": 3.17,
+      "ndvi_mean": 0.6611975085612338,
+      "ndvi_pixels": 31710,
+      "coverage_approx": 1.0
+    },
+    {
+      "district": "Malina",
+      "pm25_mean": 12.4,
+      "sensor_count": 3.0,
+      "area_km2": 5.63,
+      "ndvi_mean": 0.5393183837023169,
+      "ndvi_pixels": 56327,
+      "coverage_approx": 0.9999466172929647
+    },
+    {
+      "district": "Grotowice",
+      "pm25_mean": null,
+      "sensor_count": null,
+      "area_km2": 3.96,
+      "ndvi_mean": 0.5091616339663072,
+      "ndvi_pixels": 33572,
+      "coverage_approx": 0.8486401606705942
+    },
+    {
+      "district": "Kolonia Gosławicka",
+      "pm25_mean": 16.8,
+      "sensor_count": 4.0,
+      "area_km2": 5.05,
+      "ndvi_mean": 0.49187662031593354,
+      "ndvi_pixels": 50454,
+      "coverage_approx": 0.9999384902788778
+    }
+  ],
+  "bottom_green": [
+    {
+      "district": "Stare Miasto",
+      "pm25_mean": 29.6,
+      "sensor_count": 3.0,
+      "area_km2": 1.74,
+      "ndvi_mean": 0.36179660806614333,
+      "ndvi_pixels": 17380,
+      "coverage_approx": 0.9996236037328651
+    },
+    {
+      "district": "Śródmieście",
+      "pm25_mean": 26.8,
+      "sensor_count": 7.0,
+      "area_km2": 2.81,
+      "ndvi_mean": 0.36974195245554264,
+      "ndvi_pixels": 28069,
+      "coverage_approx": 1.0
+    },
+    {
+      "district": "Chabry",
+      "pm25_mean": 20.4,
+      "sensor_count": 6.0,
+      "area_km2": 3.13,
+      "ndvi_mean": 0.3913031467319734,
+      "ndvi_pixels": 31323,
+      "coverage_approx": 1.0
+    },
+    {
+      "district": "Zakrzów",
+      "pm25_mean": 20.8,
+      "sensor_count": 13.0,
+      "area_km2": 4.31,
+      "ndvi_mean": 0.4002457105543939,
+      "ndvi_pixels": 43079,
+      "coverage_approx": 0.9998456106166286
+    },
+    {
+      "district": "Gosławice",
+      "pm25_mean": 17.4,
+      "sensor_count": 8.0,
+      "area_km2": 7.62,
+      "ndvi_mean": 0.40566011351347553,
+      "ndvi_pixels": 76162,
+      "coverage_approx": 1.0
+    }
+  ]
+}
