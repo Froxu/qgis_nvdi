@@ -8,12 +8,12 @@ Rozwiązanie ćwiczeń z [GeoPandas](https://po-spatial-data-2.streamlit.app/geo
 |---|---|
 | `lab_geopandas.ipynb` | Część A: czyszczenie CSV, GeoDataFrame, CRS, złączenie przestrzenne, bufory, eksport |
 | `lab_rasterio.ipynb` | Część B: metadane GeoTIFF, piksel i współrzędne, reprojekcja, NDVI, klasy, statystyki strefowe, eksport |
-| `analiza_dostarczonych_wynikow.ipynb` | Analiza plików dostępnych podczas przygotowania brancha |
+| `analiza_dostarczonych_wynikow.ipynb` | Wykonana analiza czterech dostarczonych plików z zapisanymi wynikami komórek |
 | `dostarczone/` | Cztery przesłane pliki wynikowe: GeoPackage, GeoJSON i dwa rastry NDVI |
 | `wyniki_z_dostarczonych_plikow.md` | Liczby i wnioski policzone z przesłanych plików |
 | `ndvi_districts_from_supplied.csv` | Średnie NDVI dla dzielnic i przybliżony udział obszaru pokryty sceną |
 | `ndvi_opole_preview.png` i `figures/` | Mapa NDVI Opola oraz wykresy PM2.5 i klas NDVI |
-| `podglad.html` i `screenshots/` | Lokalny widok naszych wyników oraz dwa rzeczywiste zrzuty tego widoku |
+| `screenshots/` | Trzy zrzuty wykonanego notatnika: PM2.5, klasy i mapa NDVI, statystyki dzielnic |
 | `computed_summary.json` | Wyniki w formie maszynowej |
 
 ## Wyniki z dostępnych danych
@@ -31,13 +31,15 @@ Rozwiązanie ćwiczeń z [GeoPandas](https://po-spatial-data-2.streamlit.app/geo
 
 ![Udział klas NDVI](figures/ndvi_classes.svg)
 
-## Zrzuty naszego wyniku
+## Zrzuty wykonanego notatnika
 
-Poniższe obrazy są zrzutami **lokalnego widoku `podglad.html` z naszymi wynikami**, policzonymi z dostarczonych plików. Pokazują to, co przygotowaliśmy w tym zadaniu. Nie są zrzutami strony z instrukcją ani dowodem uruchomienia notatników na brakujących plikach źródłowych.
+Poniższe obrazy pokazują kod i rzeczywiste wyniki komórek [`analiza_dostarczonych_wynikow.ipynb`](analiza_dostarczonych_wynikow.ipynb), uruchomionych na plikach w `dostarczone/`. Zapisano je z widoku notatnika w przeglądarce.
 
-![Nasz widok — podsumowanie i mapa NDVI](screenshots/nasz_widok_podsumowanie.jpg)
+![GeoPandas — dzielnice i czujniki PM2.5](screenshots/01_pm25_notatnik.png)
 
-![Nasz widok — klasy NDVI i tabele dzielnic](screenshots/nasz_widok_wyniki.jpg)
+![Rasterio — klasy i mapa NDVI](screenshots/02_ndvi_notatnik.png)
+
+![Rasterio — statystyki dzielnic](screenshots/03_dzielnice_notatnik.png)
 
 ## Część A — GeoPandas
 
@@ -75,6 +77,6 @@ Uruchom kolejno `lab_geopandas.ipynb` i `lab_rasterio.ipynb`. Wyniki powstaną w
 
 ## Zakres weryfikacji i pochodzenie danych
 
-Trzy notatniki przeszły kontrolę składni, a statystyki w raporcie policzono bezpośrednio z dostarczonych plików. Nie uruchomiono pełnego przebiegu GeoPandas/Rasterio, bo brak surowego CSV, warstwy szkół i pasm B04/B08. W środowisku przygotowania brakowało też tych pakietów; sieć pakietowa była niedostępna. `ndvi_districts_from_supplied.csv` wyliczono na podstawie pikseli, których środki leżą w poligonach; pokrycie na granicach jest przybliżone.
+Trzy notatniki przeszły kontrolę składni. `analiza_dostarczonych_wynikow.ipynb` została uruchomiona z GeoPandas, Rasterio, Pandas i Matplotlib na dostarczonych plikach; wyniki komórek są zapisane w notatniku. Statystyki w raporcie zgadzają się z jego wynikami po zaokrągleniu. Pełnego przebiegu dwóch notatników laboratoryjnych nie uruchomiono, bo brak surowego CSV, warstwy szkół i pasm B04/B08. `ndvi_districts_from_supplied.csv` wyliczono na podstawie pikseli, których środki leżą w poligonach; pokrycie na granicach jest przybliżone.
 
 Według materiału ćwiczenia granice dzielnic i szkoły pochodzą z OpenStreetMap (© OpenStreetMap contributors, ODbL), odczyty PM2.5 są syntetyczne, a pasma B04/B08 pochodzą z Copernicus Browser. W repo znajdują się **wyniki**, nie oryginalne pasma. Nie należy przedstawiać ich jako ponownie obliczonych z danych źródłowych.

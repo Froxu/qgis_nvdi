@@ -1,6 +1,3 @@
-# Zrzuty naszego widoku wyników
+# Zrzuty wykonanego notatnika
 
-- `nasz_widok_podsumowanie.jpg` — mapa NDVI Opola, wartości ogólne i wykres PM2.5;
-- `nasz_widok_wyniki.jpg` — klasy NDVI i tabele dzielnic.
-
-Zrzuty wykonano z lokalnie otwartego `../podglad.html`, który pokazuje wyniki policzone z plików w `../dostarczone/`. Nie pochodzą z witryny instruktażowej Streamlit. Sam podgląd jest statyczny; pełne notatniki wymagają oryginalnych danych wejściowych wymienionych w `../dane/README.md`.
+Obrazy `01_pm25_notatnik.png`, `02_ndvi_notatnik.png` i `03_dzielnice_notatnik.png` pokazują kod oraz wyniki z [`analiza_dostarczonych_wynikow.ipynb`](../analiza_dostarczonych_wynikow.ipynb). Komórki uruchomiono na czterech plikach w [`dostarczone/`](../dostarczone/), a zrzuty wykonano z widoku notatnika w przeglądarce. Nie dokumentują wcześniejszych etapów wymagających brakujących plików źródłowych.

@@ -21,7 +21,7 @@ gdzie `RED` = pasmo B04, `NIR` = pasmo B08.
 3. Załadowałem warstwy B04 i B08, zmieniłem ich nazwy na `RED` i `NIR`.
 4. Obliczyłem NDVI w Raster Calculator (Raster > Raster Calculator).
 5. Ustawiłem symbolizację: Singleband pseudocolor, paleta RdYlGn.
-6. Wyeksportowałem wynik jako `ndvi2.tif` (dane) oraz `ndvi.png` (mapa).
+6. Wyeksportowałem wynik jako `ndvi.tif` (dane) oraz `ndvi.png` (mapa).
 
 ## Wynik
 
@@ -43,11 +43,11 @@ Symbolizacja (Singleband pseudocolor):
 
 ## Pliki
 
-- `ndvi2.tif` - raster NDVI (surowe wartości)
+- `ndvi.tif` - raster NDVI (surowe wartości)
 - `ndvi.png` - kolorowa mapa NDVI
 - `projekt.qgz` - projekt QGIS
 - `screenshots/` - zrzuty ekranu z kolejnych kroków
 
 ## Dodatkowa analiza — Opole
 
-Na branchu `feature/opole-geopandas-rasterio` znajduje się [analiza Opola w GeoPandas i Rasterio](opole/PROJECT.md): trzy notatniki, dostarczone pliki wynikowe, mapa NDVI, wykresy, raport oraz [zrzuty naszego lokalnego widoku wyników](opole/screenshots/README.md). Ta część dotyczy innej sceny i innego miasta niż opisany wyżej projekt QGIS dla Wrocławia.
+W katalogu [`opole/`](opole/README.md) jest rozwiązanie ćwiczeń GeoPandas i Rasterio: trzy notatniki, dane wynikowe, mapa NDVI, statystyki oraz zrzuty **wykonanego notatnika**. Ta analiza dotyczy innej sceny i innego miasta niż opisany wyżej projekt QGIS dla Wrocławia.
