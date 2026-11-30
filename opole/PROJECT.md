@@ -13,6 +13,7 @@ Rozwiązanie ćwiczeń z [GeoPandas](https://po-spatial-data-2.streamlit.app/geo
 | `wyniki_z_dostarczonych_plikow.md` | Liczby i wnioski policzone z przesłanych plików |
 | `ndvi_districts_from_supplied.csv` | Średnie NDVI dla dzielnic i przybliżony udział obszaru pokryty sceną |
 | `ndvi_opole_preview.png` i `figures/` | Mapa NDVI Opola oraz wykresy PM2.5 i klas NDVI |
+| `podglad.html` i `screenshots/` | Lokalny widok naszych wyników oraz dwa rzeczywiste zrzuty tego widoku |
 | `computed_summary.json` | Wyniki w formie maszynowej |
 
 ## Wyniki z dostępnych danych
@@ -29,6 +30,14 @@ Rozwiązanie ćwiczeń z [GeoPandas](https://po-spatial-data-2.streamlit.app/geo
 ![Średnie PM2.5 w dzielnicach](figures/pm25_top.svg)
 
 ![Udział klas NDVI](figures/ndvi_classes.svg)
+
+## Zrzuty naszego wyniku
+
+Poniższe obrazy są zrzutami **lokalnego widoku `podglad.html` z naszymi wynikami**, policzonymi z dostarczonych plików. Pokazują to, co przygotowaliśmy w tym zadaniu. Nie są zrzutami strony z instrukcją ani dowodem uruchomienia notatników na brakujących plikach źródłowych.
+
+![Nasz widok — podsumowanie i mapa NDVI](screenshots/nasz_widok_podsumowanie.jpg)
+
+![Nasz widok — klasy NDVI i tabele dzielnic](screenshots/nasz_widok_wyniki.jpg)
 
 ## Część A — GeoPandas
 

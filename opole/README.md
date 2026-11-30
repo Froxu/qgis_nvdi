@@ -2,6 +2,8 @@
 
 Szczegółowy opis metod, wyników i obrazów: [PROJECT.md](PROJECT.md).
 
+Zrzuty naszego lokalnego widoku: [podsumowanie](screenshots/nasz_widok_podsumowanie.jpg) i [tabele wyników](screenshots/nasz_widok_wyniki.jpg). Widok można otworzyć lokalnie z pliku [podglad.html](podglad.html).
+
 Dwa notatniki zawierają kod i objaśnienia do części A i B. Trzeci notatnik, `analiza_dostarczonych_wynikow.ipynb`, działa na czterech przesłanych plikach w `dostarczone/`. Wyniki pełnego procesu zostaną wyliczone po dodaniu oryginalnych plików wejściowych; wartości kontrolne w notatnikach pochodzą z instrukcji.
 
 ## Dane wejściowe

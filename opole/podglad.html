@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opole — wyniki GeoPandas i Rasterio</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, Segoe UI, Arial, sans-serif; background: #edf2ef; color: #17332c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #14392f; color: white; padding: 26px 5vw 30px; }
+    header p { margin: 7px 0 0; color: #cce4d5; font-size: 15px; }
+    h1 { margin: 0; font-size: clamp(26px, 2.6vw, 42px); letter-spacing: -.03em; }
+    h2 { margin: 0 0 13px; font-size: 23px; }
+    h3 { margin: 0 0 10px; font-size: 17px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #13774f; background: #d9f4e5; padding: 7px 11px; border-radius: 99px; margin-bottom: 9px; }
+    main { max-width: 1550px; margin: auto; padding: 28px 32px 60px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi, .panel { background: white; border: 1px solid #dce7df; border-radius: 16px; box-shadow: 0 5px 22px #17332c0b; }
+    .kpi { padding: 18px 21px; }
+    .kpi .value { font-size: 34px; font-weight: 800; line-height: 1.1; }
+    .kpi .label { color: #627a70; font-size: 14px; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px; }
+    .panel { padding: 22px; margin-bottom: 20px; }
+    .map { width: 100%; max-height: 740px; object-fit: contain; background: #f3f6f2; border-radius: 10px; }
+    .chart { width: 100%; display: block; border-radius: 10px; }
+    .note { color: #5f7469; font-size: 13px; line-height: 1.45; margin: 12px 0 0; }
+    .section { margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid #e3ebe5; text-align: left; }
+    th { color: #60776b; font-size: 13px; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .accent { color: #0c7547; font-weight: 700; }
+    footer { color: #53685c; font-size: 13px; line-height: 1.5; border-top: 1px solid #cadbd0; padding-top: 18px; margin-top: 16px; }
+    @media (max-width: 950px) { .kpis { grid-template-columns: repeat(2,1fr); } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Opole · GeoPandas i Rasterio</h1>
+    <p>Nasza analiza dostarczonych wyników PM2.5 i rastra NDVI · mapa, statystyki i zakres danych</p>
+  </header>
+  <main>
+    <div class="kpis">
+      <div class="kpi"><div class="value">29</div><div class="label">dzielnic Opola</div></div>
+      <div class="kpi"><div class="value">130</div><div class="label">oczyszczonych czujników</div></div>
+      <div class="kpi"><div class="value">0,553</div><div class="label">średnie NDVI sceny</div></div>
+      <div class="kpi"><div class="value">61,7%</div><div class="label">pikseli z NDVI ≥ 0,5</div></div>
+    </div>
+    <div class="grid">
+      <section class="panel">
+        <div class="tag">Wynik Rasterio</div>
+        <h2>Mapa NDVI Opola</h2>
+        <img class="map" src="ndvi_opole_preview.png" alt="Mapa NDVI z granicami dzielnic Opola">
+        <p class="note">Raster 1348 × 1736 pikseli · EPSG:2180 · 10 m na piksel. Zielony oznacza wyższy NDVI, żółty niższy, jasny szary brak danych. Ciemne linie to granice dzielnic.</p>
+      </section>
+      <div>
+        <section class="panel">
+          <div class="tag">Wynik GeoPandas</div>
+          <h2>PM2.5 w dzielnicach</h2>
+          <img class="chart" src="figures/pm25_top.svg" alt="Wykres średniego PM2.5 w dzielnicach">
+          <p class="note">Ranking obejmuje dzielnice z co najmniej trzema czujnikami. Odczyty PM2.5 w ćwiczeniu są syntetyczne.</p>
+        </section>
+        <section class="panel">
+          <div class="tag">Wynik Rasterio</div>
+          <h2>Klasy NDVI</h2>
+          <img class="chart" src="figures/ndvi_classes.svg" alt="Udział klas NDVI wśród ważnych pikseli">
+          <p class="note">Klasy dotyczą całej sceny, która obejmuje także teren poza miastem.</p>
+        </section>
+      </div>
+    </div>
+    <div class="grid section">
+      <section class="panel">
+        <h2>Najwyższe średnie PM2.5</h2>
+        <table><thead><tr><th>Dzielnica</th><th class="num">PM2.5 [µg/m³]</th><th class="num">Czujniki</th></tr></thead><tbody>
+          <tr><td>Stare Miasto</td><td class="num accent">29,6</td><td class="num">3</td></tr>
+          <tr><td>Śródmieście</td><td class="num">26,8</td><td class="num">7</td></tr>
+          <tr><td>Zaodrze</td><td class="num">22,5</td><td class="num">6</td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel">
+        <h2>Najwyższe średnie NDVI</h2>
+        <table><thead><tr><th>Dzielnica</th><th class="num">NDVI</th><th class="num">Pokrycie sceną</th></tr></thead><tbody>
+          <tr><td>Grudzice</td><td class="num accent">0,717</td><td class="num">~100%</td></tr>
+          <tr><td>Nadodrze</td><td class="num">0,661</td><td class="num">~100%</td></tr>
+          <tr><td>Malina</td><td class="num">0,539</td><td class="num">~100%</td></tr>
+        </tbody></table>
+        <p class="note">Ranking obejmuje dzielnice pokryte sceną w co najmniej 50%.</p>
+      </section>
+    </div>
+    <footer>Wyniki policzone z dostarczonych plików <code>pm25_districts.gpkg</code> i <code>ndvi.tif</code>. Pełne odtworzenie czyszczenia i obliczenia NDVI wymaga oryginalnego CSV, warstw szkół i pasm B04/B08. Ten widok przedstawia nasze wyniki, a nie zrzut witryny z instrukcją.</footer>
+  </main>
+</body>
+</html>

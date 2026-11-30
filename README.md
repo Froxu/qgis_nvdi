@@ -50,4 +50,4 @@ Symbolizacja (Singleband pseudocolor):
 
 ## Dodatkowa analiza — Opole
 
-Na branchu `feature/opole-geopandas-rasterio` znajduje się [analiza Opola w GeoPandas i Rasterio](opole/PROJECT.md): trzy notatniki, dostarczone pliki wynikowe, mapa NDVI, wykresy oraz raport z obliczonymi statystykami. Ta część dotyczy innej sceny i innego miasta niż opisany wyżej projekt QGIS dla Wrocławia.
+Na branchu `feature/opole-geopandas-rasterio` znajduje się [analiza Opola w GeoPandas i Rasterio](opole/PROJECT.md): trzy notatniki, dostarczone pliki wynikowe, mapa NDVI, wykresy, raport oraz [zrzuty naszego lokalnego widoku wyników](opole/screenshots/README.md). Ta część dotyczy innej sceny i innego miasta niż opisany wyżej projekt QGIS dla Wrocławia.
