@@ -1,3 +1,8 @@
-# Zrzuty wykonanego notatnika
+# Zrzuty wykonanego zadania
 
-Obrazy `01_pm25_notatnik.png`, `02_ndvi_notatnik.png` i `03_dzielnice_notatnik.png` pokazują kod oraz wyniki z [`analiza_dostarczonych_wynikow.ipynb`](../analiza_dostarczonych_wynikow.ipynb). Komórki uruchomiono na czterech plikach w [`dostarczone/`](../dostarczone/), a zrzuty wykonano z widoku notatnika w przeglądarce. Nie dokumentują wcześniejszych etapów wymagających brakujących plików źródłowych.
+- `01_geopandas_czyszczenie.png` — czyszczenie 145 wierszy CSV do 130 czujników;
+- `02_geopandas_szkoly.png` — 19 szkół, bufory 500 m i mapa;
+- `03_rasterio_ndvi.png` — obliczenie NDVI z B04/B08 i mapa;
+- `04_rasterio_dzielnice.png` — średnie NDVI w dzielnicach z pokryciem sceną co najmniej 50%.
+
+Każdy obraz jest zrzutem widoku komórki rzeczywiście uruchomionego notatnika [`lab_geopandas.ipynb`](../lab_geopandas.ipynb) lub [`lab_rasterio.ipynb`](../lab_rasterio.ipynb) wraz z jej wynikiem.

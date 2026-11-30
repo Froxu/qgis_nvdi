@@ -50,4 +50,4 @@ Symbolizacja (Singleband pseudocolor):
 
 ## Dodatkowa analiza — Opole
 
-W katalogu [`opole/`](opole/README.md) jest rozwiązanie ćwiczeń GeoPandas i Rasterio: trzy notatniki, dane wynikowe, mapa NDVI, statystyki oraz zrzuty **wykonanego notatnika**. Ta analiza dotyczy innej sceny i innego miasta niż opisany wyżej projekt QGIS dla Wrocławia.
+W katalogu [`opole/`](opole/README.md) jest pełne rozwiązanie ćwiczeń GeoPandas i Rasterio: pliki źródłowe, trzy wykonane notatniki, obliczone GeoPackage, GeoJSON i GeoTIFF oraz zrzuty **naszego kodu i wyników**. Ta analiza dotyczy innej sceny i innego miasta niż opisany wyżej projekt QGIS dla Wrocławia.

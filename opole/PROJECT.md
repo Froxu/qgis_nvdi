@@ -6,17 +6,25 @@ Rozwiązanie ćwiczeń z [GeoPandas](https://po-spatial-data-2.streamlit.app/geo
 
 | Plik | Zawartość |
 |---|---|
-| `lab_geopandas.ipynb` | Część A: czyszczenie CSV, GeoDataFrame, CRS, złączenie przestrzenne, bufory, eksport |
-| `lab_rasterio.ipynb` | Część B: metadane GeoTIFF, piksel i współrzędne, reprojekcja, NDVI, klasy, statystyki strefowe, eksport |
+| `lab_geopandas.ipynb` | Wykonana część A: czyszczenie CSV, GeoDataFrame, CRS, złączenie przestrzenne, bufory, eksport |
+| `lab_rasterio.ipynb` | Wykonana część B: metadane GeoTIFF, piksel i współrzędne, reprojekcja, NDVI, klasy, statystyki strefowe, eksport |
 | `analiza_dostarczonych_wynikow.ipynb` | Wykonana analiza czterech dostarczonych plików z zapisanymi wynikami komórek |
+| `dane/` | Pięć plików wejściowych z publicznego repozytorium autora ćwiczenia; syntetyczny CSV wygenerowany jego skryptem |
+| `wyniki/` | Obliczone GeoPackage, GeoJSON, GeoTIFF i tabele CSV |
 | `dostarczone/` | Cztery przesłane pliki wynikowe: GeoPackage, GeoJSON i dwa rastry NDVI |
 | `wyniki_z_dostarczonych_plikow.md` | Liczby i wnioski policzone z przesłanych plików |
 | `ndvi_districts_from_supplied.csv` | Średnie NDVI dla dzielnic i przybliżony udział obszaru pokryty sceną |
 | `ndvi_opole_preview.png` i `figures/` | Mapa NDVI Opola oraz wykresy PM2.5 i klas NDVI |
-| `screenshots/` | Trzy zrzuty wykonanego notatnika: PM2.5, klasy i mapa NDVI, statystyki dzielnic |
+| `screenshots/` | Cztery zrzuty obu wykonanych notatników: czyszczenie, szkoły, NDVI i statystyki dzielnic |
 | `computed_summary.json` | Wyniki w formie maszynowej |
 
-## Wyniki z dostępnych danych
+## Wyniki pełnego przebiegu
+
+- CSV zawierał **145** wierszy. Po usunięciu 5 duplikatów, 6 rekordów bez współrzędnych i 4 odczytów z kodem błędu pozostało **130 czujników**; naprawiono 3 zamiany `lat`/`lon`.
+- Warstwa zawiera **29 dzielnic** i **19 szkół**. Bufory 500 m wokół szkół pokrywają około **9,5%** obszaru miasta; **11 szkół** ma przynajmniej jeden czujnik w tym promieniu.
+- Pasma B04/B08 przeliczono do wspólnej siatki 10 m w EPSG:2180. Obliczony raster NDVI ma **2 115 847** ważnych pikseli i średnią **0,553**.
+
+## Porównanie z wcześniej dostarczonymi wynikami
 
 - GeoPackage zawiera **29 dzielnic** i **130 wyczyszczonych czujników**. Trzy dzielnice nie mają czujnika.
 - Przy co najmniej trzech czujnikach najwyższe średnie PM2.5 to Stare Miasto **29,6 µg/m³**, Śródmieście **26,8 µg/m³** i Zaodrze **22,5 µg/m³**.
@@ -31,15 +39,17 @@ Rozwiązanie ćwiczeń z [GeoPandas](https://po-spatial-data-2.streamlit.app/geo
 
 ![Udział klas NDVI](figures/ndvi_classes.svg)
 
-## Zrzuty wykonanego notatnika
+## Zrzuty wykonanego zadania
 
-Poniższe obrazy pokazują kod i rzeczywiste wyniki komórek [`analiza_dostarczonych_wynikow.ipynb`](analiza_dostarczonych_wynikow.ipynb), uruchomionych na plikach w `dostarczone/`. Zapisano je z widoku notatnika w przeglądarce.
+Poniższe obrazy pokazują kod i rzeczywiste wyniki komórek [`lab_geopandas.ipynb`](lab_geopandas.ipynb) i [`lab_rasterio.ipynb`](lab_rasterio.ipynb), uruchomionych na plikach w `dane/`. Zapisano je z widoku notatników w przeglądarce.
 
-![GeoPandas — dzielnice i czujniki PM2.5](screenshots/01_pm25_notatnik.png)
+![GeoPandas — czyszczenie CSV](screenshots/01_geopandas_czyszczenie.png)
 
-![Rasterio — klasy i mapa NDVI](screenshots/02_ndvi_notatnik.png)
+![GeoPandas — szkoły i bufory](screenshots/02_geopandas_szkoly.png)
 
-![Rasterio — statystyki dzielnic](screenshots/03_dzielnice_notatnik.png)
+![Rasterio — obliczenie i mapa NDVI](screenshots/03_rasterio_ndvi.png)
+
+![Rasterio — statystyki dzielnic](screenshots/04_rasterio_dzielnice.png)
 
 ## Część A — GeoPandas
 
@@ -49,7 +59,7 @@ Poniższe obrazy pokazują kod i rzeczywiste wyniki komórek [`analiza_dostarczo
 4. Bufory 500 m wokół szkół; czujniki w buforach i udział powierzchni miasta pokrytej buforami.
 5. Eksport do GeoPackage i GeoJSON.
 
-Punkty kontrolne z instrukcji dla **surowych danych**, których nie było w przesłanych plikach: 145 → 140 → 134 → 130 wierszy, trzy naprawione zamiany współrzędnych, 19 szkół, około 9,5% miasta w zasięgu buforów 500 m. Są to wartości z instrukcji, nie wyniki ponownego uruchomienia tej części.
+Punkty kontrolne **sprawdzone przez uruchomienie notatnika**: 145 → 140 → 134 → 130 wierszy, trzy naprawione zamiany współrzędnych, 19 szkół, około 9,5% miasta w zasięgu buforów 500 m.
 
 ## Część B — Rasterio
 
@@ -64,7 +74,7 @@ Punkty kontrolne z instrukcji dla **surowych danych**, których nie było w prze
 
 ## Uruchomienie
 
-Pełny przebieg wymaga plików wymienionych w [`dane/README.md`](dane/README.md). W Pythonie 3.11 lub nowszym, z katalogu `opole/`:
+Pliki do pełnego przebiegu są już w [`dane/`](dane/). W Pythonie 3.11 lub nowszym, z katalogu `opole/`:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -73,10 +83,10 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-Uruchom kolejno `lab_geopandas.ipynb` i `lab_rasterio.ipynb`. Wyniki powstaną w `wyniki/`. `analiza_dostarczonych_wynikow.ipynb` działa już na plikach w `dostarczone/`.
+Uruchom kolejno `lab_geopandas.ipynb` i `lab_rasterio.ipynb`. Wyniki powstaną w `wyniki/`. `analiza_dostarczonych_wynikow.ipynb` analizuje niezależnie wcześniejsze pliki w `dostarczone/`.
 
 ## Zakres weryfikacji i pochodzenie danych
 
-Trzy notatniki przeszły kontrolę składni. `analiza_dostarczonych_wynikow.ipynb` została uruchomiona z GeoPandas, Rasterio, Pandas i Matplotlib na dostarczonych plikach; wyniki komórek są zapisane w notatniku. Statystyki w raporcie zgadzają się z jego wynikami po zaokrągleniu. Pełnego przebiegu dwóch notatników laboratoryjnych nie uruchomiono, bo brak surowego CSV, warstwy szkół i pasm B04/B08. `ndvi_districts_from_supplied.csv` wyliczono na podstawie pikseli, których środki leżą w poligonach; pokrycie na granicach jest przybliżone.
+Wszystkie trzy notatniki zostały uruchomione, a ich wyniki komórek zapisano. Czujniki z nowego `wyniki/pm25.gpkg` i wcześniej dostarczonego GeoPackage mają te same identyfikatory i wartości PM2.5 (maksymalna różnica współrzędnych poniżej 10⁻⁹ m). Nowy raster i wcześniej dostarczony `ndvi.tif` mają ten sam CRS, wymiary i maskę; maksymalna różnica wartości NDVI wynosi około 1,2 × 10⁻⁷, a transformacji około 6 × 10⁻¹¹ w jednostkach CRS. Statystyki strefowe liczą piksele, których środki leżą w poligonach; pokrycie na granicach jest przybliżone.
 
-Według materiału ćwiczenia granice dzielnic i szkoły pochodzą z OpenStreetMap (© OpenStreetMap contributors, ODbL), odczyty PM2.5 są syntetyczne, a pasma B04/B08 pochodzą z Copernicus Browser. W repo znajdują się **wyniki**, nie oryginalne pasma. Nie należy przedstawiać ich jako ponownie obliczonych z danych źródłowych.
+Granice dzielnic, szkoły i pasma B04/B08 pobrano z [publicznego repozytorium autora ćwiczenia](https://github.com/ksmykala/geopandas_and_rasterio_public/tree/5fa7e03cc0bfcc7bba552f122e14e5e074464f24). CSV wygenerowano z jego `sample_data.py` (wersja danych 5, ziarno 2026). Granice i szkoły pochodzą z OpenStreetMap (© OpenStreetMap contributors, ODbL), odczyty PM2.5 są syntetyczne, a pasma B04/B08 pochodzą z Copernicus. Szczegóły pochodzenia: [`dane/README.md`](dane/README.md).

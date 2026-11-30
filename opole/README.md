@@ -1,6 +1,6 @@
 # GeoPandas i Rasterio — Opole
 
-Analiza odczytów PM2.5 i wskaźnika NDVI dla Opola. Kod jest w notatnikach Jupyter, a wyniki pochodzą z czterech dostarczonych plików w [`dostarczone/`](dostarczone/). Szczegółowy opis: [PROJECT.md](PROJECT.md).
+Pełne rozwiązanie ćwiczeń na danych Opola. Pliki źródłowe są w [`dane/`](dane/), wykonane notatniki w tym katalogu, a obliczone pliki w [`wyniki/`](wyniki/). Szczegóły metod i weryfikacji: [PROJECT.md](PROJECT.md).
 
 ## Wzór
 
@@ -8,36 +8,50 @@ Analiza odczytów PM2.5 i wskaźnika NDVI dla Opola. Kod jest w notatnikach Jupy
 
 ## Co zrobiłem
 
-1. Odczytałem GeoPackage z dzielnicami i czujnikami PM2.5 w GeoPandas.
-2. Sprawdziłem liczbę obiektów, układ współrzędnych i średnie PM2.5 w dzielnicach.
-3. Odczytałem dostarczony raster NDVI w Rasterio, sprawdziłem siatkę 10 m i policzyłem powierzchnię czterech klas NDVI.
-4. Wyciąłem raster granicami dzielnic i policzyłem ich średnie NDVI oraz przybliżone pokrycie sceną.
-5. Zapisałem wyniki w tabeli CSV, a wykonany kod i jego wyniki w [`analiza_dostarczonych_wynikow.ipynb`](analiza_dostarczonych_wynikow.ipynb).
+1. Pobrałem granice dzielnic, szkoły oraz pasma B04/B08 z [publicznego repozytorium autora ćwiczenia](https://github.com/ksmykala/geopandas_and_rasterio_public/tree/5fa7e03cc0bfcc7bba552f122e14e5e074464f24). Surowy CSV czujników wygenerowałem jego skryptem `sample_data.py` z ustalonym ziarnem.
+2. W [GeoPandas](lab_geopandas.ipynb) oczyściłem CSV, zbudowałem punkty, przypisałem je do dzielnic i policzyłem bufory 500 m wokół szkół.
+3. W [Rasterio](lab_rasterio.ipynb) odczytałem oba pasma, przeliczyłem je do siatki 10 m w EPSG:2180, obliczyłem NDVI, klasy powierzchni i średnie w dzielnicach.
+4. Zapisałem GeoPackage, GeoJSON, GeoTIFF i CSV do [`wyniki/`](wyniki/). Oba notatniki mają zapisane wyniki wykonania.
+5. Porównałem obliczone pliki z wcześniej przesłanymi wynikami w [`dostarczone/`](dostarczone/).
 
 ## Wynik
 
-W GeoPackage jest **29 dzielnic** i **130 czujników**. Najwyższe średnie PM2.5 przy co najmniej trzech czujnikach mają Stare Miasto (29,6 µg/m³), Śródmieście (26,8 µg/m³) i Zaodrze (22,5 µg/m³). Średnie NDVI całego ważnego obszaru sceny wynosi **0,553**. Szczegóły liczbowe są w [raporcie](wyniki_z_dostarczonych_plikow.md) i [tabeli dzielnic](ndvi_districts_from_supplied.csv).
+Ze **145** wierszy CSV po usunięciu duplikatów, braków i błędnych pomiarów pozostało **130 czujników**. Analiza obejmuje **29 dzielnic** i **19 szkół**. Bufory 500 m pokrywają około **9,5%** obszaru miasta.
+
+Raster NDVI ma piksel **10 × 10 m** i **2 115 847** ważnych pikseli. Jego średnie NDVI wynosi **0,553**. Wśród dzielnic pokrytych sceną co najmniej w połowie najwyższe średnie mają Grudzice (**0,717**), Nadodrze (**0,661**) i Malina (**0,539**). Tabela wszystkich dzielnic: [`wyniki/ndvi_districts.csv`](wyniki/ndvi_districts.csv).
 
 ![Mapa NDVI Opola z granicami dzielnic](ndvi_opole_preview.png)
 
 ## Zrzuty ekranu
 
-To zrzuty **wykonanego notatnika z naszym kodem i wynikami**, zapisane z jego widoku w przeglądarce. Pokazują odpowiednio warstwy PM2.5, klasy NDVI z mapą oraz statystyki dzielnic.
+Poniższe obrazy pochodzą z widoku **wykonanych notatników** i pokazują nasz kod oraz jego rzeczywiste wyniki: czyszczenie danych, szkoły i bufory, obliczenie NDVI, statystyki dzielnic.
 
-![GeoPandas — dzielnice i czujniki](screenshots/01_pm25_notatnik.png)
+![GeoPandas — czyszczenie CSV](screenshots/01_geopandas_czyszczenie.png)
 
-![Rasterio — klasy i mapa NDVI](screenshots/02_ndvi_notatnik.png)
+![GeoPandas — szkoły i bufory](screenshots/02_geopandas_szkoly.png)
 
-![Rasterio — średnie NDVI w dzielnicach](screenshots/03_dzielnice_notatnik.png)
+![Rasterio — obliczenie i mapa NDVI](screenshots/03_rasterio_ndvi.png)
+
+![Rasterio — średnie NDVI w dzielnicach](screenshots/04_rasterio_dzielnice.png)
 
 ## Pliki
 
-- [`analiza_dostarczonych_wynikow.ipynb`](analiza_dostarczonych_wynikow.ipynb) — wykonana analiza na dostarczonych wynikach;
-- [`lab_geopandas.ipynb`](lab_geopandas.ipynb) i [`lab_rasterio.ipynb`](lab_rasterio.ipynb) — pełny przebieg ćwiczeń po dodaniu danych źródłowych;
-- [`dostarczone/`](dostarczone/) — dwa pliki PM2.5 i dwa rastry NDVI;
-- [`ndvi_opole_preview.png`](ndvi_opole_preview.png), [`ndvi_districts_from_supplied.csv`](ndvi_districts_from_supplied.csv) — mapa i tabela;
-- [`screenshots/`](screenshots/) — zrzuty kodu i jego wyników.
+- [`dane/`](dane/) — pięć plików wejściowych i ich pochodzenie;
+- [`lab_geopandas.ipynb`](lab_geopandas.ipynb), [`lab_rasterio.ipynb`](lab_rasterio.ipynb) — pełny przebieg z zapisanymi wynikami;
+- [`wyniki/`](wyniki/) — GeoPackage, GeoJSON, GeoTIFF i CSV obliczone z plików wejściowych;
+- [`dostarczone/`](dostarczone/) — pliki wynikowe wcześniej przesłane do porównania;
+- [`analiza_dostarczonych_wynikow.ipynb`](analiza_dostarczonych_wynikow.ipynb) — niezależna analiza wcześniej przesłanych wyników;
+- [`screenshots/`](screenshots/) — zrzuty czterech etapów z obu notatników.
 
 ## Uruchomienie
 
-Z katalogu `opole/` zainstaluj pakiety z [`requirements.txt`](requirements.txt), a następnie otwórz notatnik w JupyterLab. Pełne ćwiczenia wymagają plików wymienionych w [`dane/README.md`](dane/README.md). Dostarczony `ndvi.tif` jest już obliczonym NDVI, a `ndvi (1).tif` to osobny raster o innej siatce. Surowych pasm B04/B08, CSV czujników i warstwy szkół nie było w przesłanych materiałach, więc wcześniejsze etapy pozostają w notatnikach jako kod do uruchomienia po ich dodaniu.
+Z katalogu `opole/`:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+jupyter lab
+```
+
+Uruchom kolejno `lab_geopandas.ipynb` i `lab_rasterio.ipynb`. Opis danych oraz źródeł jest w [`dane/README.md`](dane/README.md). `dostarczone/ndvi (1).tif` to osobny raster syntetyczny, którego nie należy mieszać ze sceną Opola.

@@ -35,10 +35,10 @@ Stare Miasto ma średnie NDVI **0,362**. Względnie niski NDVI w tej dzielnicy w
 
 ![Podgląd NDVI Opola z granicami dzielnic](ndvi_opole_preview.png)
 
-Kolory: niebieski = niski NDVI, żółty = pośredni, zielony = wysoki; szaro-białe pola = brak danych. Ciemne linie oznaczają granice dzielnic.
+Kolory: czerwony = niski NDVI, żółty = pośredni, zielony = wysoki; jasne pola = brak danych. Ciemne linie oznaczają granice dzielnic. Mapa została ponownie wyrenderowana z rastra obliczonego w pełnym przebiegu.
 
 ## Zakres odtworzenia
 
-Wyniki PM2.5 pochodzą z już oczyszczonej warstwy, a `ndvi.tif` jest już obliczonym NDVI. Do wykonania pełnego procesu od surowych danych potrzebne są `pm25_sensors.csv`, `opole_schools.geojson`, `opole_districts.geojson` oraz pasma `S2_L2A_2026-10-06_B04.tiff` i `S2_L2A_2026-10-06_B08.tiff`. Notatniki `lab_geopandas.ipynb` i `lab_rasterio.ipynb` zawierają ten proces, a `analiza_dostarczonych_wynikow.ipynb` działa na czterech przesłanych plikach.
+Ta tabela dotyczy plików wynikowych przesłanych wcześniej przez użytkownika. Pliki potrzebne do pełnego procesu pobrano później do [`dane/`](dane/), a obliczone ponownie wyniki zapisano w [`wyniki/`](wyniki/). Oba pełne notatniki zostały uruchomione; `analiza_dostarczonych_wynikow.ipynb` pozostaje niezależnym sprawdzeniem czterech wcześniejszych plików.
 
 Statystyki strefowe policzono na pikselach, których środki znajdują się w poligonach. Udział pokrycia jest przybliżony na granicach poligonów.
